@@ -73,7 +73,11 @@ Agent A latent h
 - `parity8_detects_single_flip`: exhaustive 8-bit parity detection;
   `parityW_flip_bit`: flipping any bit below width `w` toggles Bool parity
   (`parityW`) for arbitrary `w`, proved via bit tests and induction.
-- `majority_agrees_with_any_pair`: majority-of-3 agrees with any matching pair.
+- `majority_agrees_with_any_pair`: exhaustive majority-of-3;
+  `majority_agrees_general`: symbolic proof for all `0/1` natural bits.
+- `ratchet`, `ratchet_ge`, `ratchet_idempotent`, `ratchet_rejects_old`,
+  `ratchet_advances`: epoch replay guard is monotone, idempotent, rejects old
+  epochs and advances to newer ones.
 - `causal_trans`: causal precedence in 1+1 spacetime is transitive;
   `causal_antisymm`: together with reflexivity it forms a partial order
   (two events causally precede each other only if identical).

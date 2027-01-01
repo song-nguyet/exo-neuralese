@@ -46,6 +46,9 @@ def maj3(a, b, c):
 def delivery(send, hops, hop_delay):
     return send + hops * hop_delay
 
+def ratchet(cur, received):
+    return received if cur < received else cur
+
 def causal(a, b):
     """a=(t,x), b=(t,x); true iff |dx| <= dt and dt >= 0."""
     dt, dx = b[0] - a[0], b[1] - a[1]

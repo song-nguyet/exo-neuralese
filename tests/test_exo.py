@@ -77,6 +77,17 @@ class ExoTest(unittest.TestCase):
         self.assertTrue(exo_sim.causal(a, b) and exo_sim.causal(b, c) and exo_sim.causal(a, c))
         self.assertFalse(exo_sim.causal(a, (1, 2)))
 
+    def test_epoch_ratchet(self):
+        for cur in range(24):
+            for received in range(24):
+                nxt = exo_sim.ratchet(cur, received)
+                self.assertGreaterEqual(nxt, cur)
+                self.assertEqual(exo_sim.ratchet(nxt, received), nxt)
+                if received <= cur:
+                    self.assertEqual(nxt, cur)
+                if cur < received:
+                    self.assertEqual(nxt, received)
+
     def test_causal_antisymmetry(self):
         pts = [(t, x) for t in range(6) for x in range(-3, 4)]
         for a in pts:
