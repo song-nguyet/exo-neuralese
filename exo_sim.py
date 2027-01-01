@@ -27,8 +27,11 @@ def quorum_intersect_n(n, threshold, a, b):
     return (popcount_n(n, a) >= threshold and
             popcount_n(n, b) >= threshold and (a & b) != 0)
 
+def parity_n(n, x):
+    return popcount_n(n, x) % 2
+
 def parity8(x):
-    return popcount_n(8, x) % 2
+    return parity_n(8, x)
 
 def maj3(a, b, c):
     return 1 if a + b + c >= 2 else 0

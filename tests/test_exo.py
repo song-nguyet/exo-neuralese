@@ -46,6 +46,14 @@ class ExoTest(unittest.TestCase):
             for bit in range(8):
                 self.assertNotEqual(exo_sim.parity8(x ^ (1 << bit)), exo_sim.parity8(x))
 
+    def test_parity_arbitrary_width_flip(self):
+        for w in range(1, 13):
+            xs = range(1 << w) if w <= 8 else range(256)
+            for x in xs:
+                for b in range(w):
+                    self.assertNotEqual(exo_sim.parity_n(w, x ^ (1 << b)),
+                                        exo_sim.parity_n(w, x))
+
     def test_majority_of_3(self):
         for a in range(2):
             for b in range(2):

@@ -67,7 +67,9 @@ Agent A latent h
   `quorum_intersection_general`: any two subsets of `{0,...,n-1}` with more
   than `n/2` members intersect for arbitrary `n`, proved via a Bool counting
   argument (union/intersection sum identity + pigeonhole).
-- `parity8_detects_single_flip`: exhaustive 8-bit parity detection.
+- `parity8_detects_single_flip`: exhaustive 8-bit parity detection;
+  `parityW_flip_bit`: flipping any bit below width `w` toggles Bool parity
+  (`parityW`) for arbitrary `w`, proved via bit tests and induction.
 - `majority_agrees_with_any_pair`: majority-of-3 agrees with any matching pair.
 - `causal_trans`: causal precedence in 1+1 spacetime is transitive.
 - `latency_monotone`: nonnegative hop delay makes delivery monotone in hop count.
