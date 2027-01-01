@@ -1,0 +1,31 @@
+"""Reference Python model for the Exo-Neuralese space/alien-tech protocol."""
+from fractions import Fraction
+
+def encode(a, b):
+    return (a, b, a + b)
+
+def recover_01(a, b): return (a, b)
+def recover_02(a, c): return (a, c - a)
+def recover_12(b, c): return (c - b, b)
+
+def parity4(x):
+    return sum((x >> i) & 1 for i in range(4)) % 2
+
+def flip_bit(x, b):
+    return x ^ (1 << b)
+
+def popcount4(x):
+    return bin(x).count("1")
+
+def quorum_intersect(a, b):
+    return popcount4(a) >= 3 and popcount4(b) >= 3 and (a & b) != 0
+
+def delivery(send, hops, hop_delay):
+    return send + hops * hop_delay
+
+def causal(a, b):
+    """a=(t,x), b=(t,x); true iff |dx| <= dt and dt >= 0."""
+    dt, dx = b[0] - a[0], b[1] - a[1]
+    return dt >= abs(dx)
+
+FRAME_BYTES = 4 + 1 + 1 + 4 + 4 + 8 + 24 + 6 + 12  # 64

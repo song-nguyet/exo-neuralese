@@ -1,0 +1,41 @@
+import pathlib, sys, unittest
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import exo_sim
+
+class ExoTest(unittest.TestCase):
+    def test_erasure(self):
+        for a in range(-5, 6):
+            for b in range(-5, 6):
+                a, b = exo_sim.Fraction(a), exo_sim.Fraction(b)
+                code = exo_sim.encode(a, b)
+                self.assertEqual(exo_sim.recover_01(code[0], code[1]), (a, b))
+                self.assertEqual(exo_sim.recover_02(code[0], code[2]), (a, b))
+                self.assertEqual(exo_sim.recover_12(code[1], code[2]), (a, b))
+
+    def test_parity_single_flip(self):
+        for x in range(16):
+            for bit in range(4):
+                self.assertNotEqual(exo_sim.parity4(exo_sim.flip_bit(x, bit)), exo_sim.parity4(x))
+
+    def test_otp_involution(self):
+        for m in range(16):
+            for k in range(16):
+                self.assertEqual((m ^ k) ^ k, m)
+
+    def test_quorum_intersection(self):
+        qs = [m for m in range(16) if exo_sim.popcount4(m) >= 3]
+        for a in qs:
+            for b in qs:
+                self.assertTrue(exo_sim.quorum_intersect(a, b))
+
+    def test_latency_and_causality(self):
+        self.assertLessEqual(exo_sim.delivery(0, 2, exo_sim.Fraction(1, 2)), exo_sim.delivery(0, 3, exo_sim.Fraction(1, 2)))
+        a, b, c = (0, 0), (2, 1), (5, 3)
+        self.assertTrue(exo_sim.causal(a, b) and exo_sim.causal(b, c) and exo_sim.causal(a, c))
+        self.assertFalse(exo_sim.causal(a, (1, 2)))
+
+    def test_frame(self):
+        self.assertEqual(exo_sim.FRAME_BYTES, 64)
+
+if __name__ == "__main__":
+    unittest.main()

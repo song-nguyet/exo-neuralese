@@ -1,0 +1,6 @@
+name = "exo-neuralese"
+version = "0.1.0"
+defaultTargets = ["ExoNeuralese"]
+
+[[lean_lib]]
+name = "ExoNeuralese"
