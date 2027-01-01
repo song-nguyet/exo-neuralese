@@ -8,6 +8,13 @@ def recover_01(a, b): return (a, b)
 def recover_02(a, c): return (a, c - a)
 def recover_12(b, c): return (c - b, b)
 
+def encode_xor(a, b):
+    return (a, b, a ^ b)
+
+def recover_xor_01(a, b): return (a, b)
+def recover_xor_02(a, c): return (a, c ^ a)
+def recover_xor_12(b, c): return (c ^ b, b)
+
 def parity4(x):
     return sum((x >> i) & 1 for i in range(4)) % 2
 

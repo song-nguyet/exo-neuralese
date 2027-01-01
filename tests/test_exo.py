@@ -12,6 +12,14 @@ class ExoTest(unittest.TestCase):
                 self.assertEqual(exo_sim.recover_02(code[0], code[2]), (a, b))
                 self.assertEqual(exo_sim.recover_12(code[1], code[2]), (a, b))
 
+    def test_xor_erasure_code(self):
+        for a in range(64):
+            for b in range(64):
+                code = exo_sim.encode_xor(a, b)
+                self.assertEqual(exo_sim.recover_xor_01(code[0], code[1]), (a, b))
+                self.assertEqual(exo_sim.recover_xor_02(code[0], code[2]), (a, b))
+                self.assertEqual(exo_sim.recover_xor_12(code[1], code[2]), (a, b))
+
     def test_parity_single_flip(self):
         for x in range(16):
             for bit in range(4):
@@ -68,6 +76,13 @@ class ExoTest(unittest.TestCase):
         a, b, c = (0, 0), (2, 1), (5, 3)
         self.assertTrue(exo_sim.causal(a, b) and exo_sim.causal(b, c) and exo_sim.causal(a, c))
         self.assertFalse(exo_sim.causal(a, (1, 2)))
+
+    def test_causal_antisymmetry(self):
+        pts = [(t, x) for t in range(6) for x in range(-3, 4)]
+        for a in pts:
+            for b in pts:
+                if exo_sim.causal(a, b) and exo_sim.causal(b, a):
+                    self.assertEqual(a, b)
 
     def test_frame(self):
         self.assertEqual(exo_sim.FRAME_BYTES, 64)

@@ -8,7 +8,8 @@ intermittent links and untrusted relay nodes. This repo contributes:
 
 1. **BLUEPRINT.md** — 10 concrete future-tech directions, threat model,
    architecture and staged roadmap.
-2. **ExoNeuralese.lean** — kernel-only Lean 4 model: 2-of-3 erasure recovery,
+2. **ExoNeuralese.lean** — kernel-only Lean 4 model: 2-of-3 erasure recovery
+   (Rat additive and general Nat XOR codes),
    single-bit parity detection, one-time-pad involution, 4-node quorum
    intersection, causal-cone transitivity, latency monotonicity, 64-byte frame.
 3. **exo_sim.py + tests/** — executable rational reference model.

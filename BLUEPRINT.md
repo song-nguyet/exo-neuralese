@@ -59,6 +59,9 @@ Agent A latent h
 ## 5. Lean-verified core (this repo)
 
 - `enc3`, `recover_01/02/12`: any two of three symbols recover `(a,b)` over `ℚ`.
+- `encXor`, `encXor_recover_01/02/12`: a carry-free bitwise XOR 2-of-3
+  erasure code over arbitrary natural symbols (recover from any two of
+  `(a, b, a xor b)`).
 - `parity_detects_single_flip`: exhaustive 4-bit parity flip detection.
 - `otp_involution`: `(m xor k) xor k = m` for 4-bit symbols;
   `otp_involution_general`: the same identity for all natural numbers.
@@ -71,7 +74,9 @@ Agent A latent h
   `parityW_flip_bit`: flipping any bit below width `w` toggles Bool parity
   (`parityW`) for arbitrary `w`, proved via bit tests and induction.
 - `majority_agrees_with_any_pair`: majority-of-3 agrees with any matching pair.
-- `causal_trans`: causal precedence in 1+1 spacetime is transitive.
+- `causal_trans`: causal precedence in 1+1 spacetime is transitive;
+  `causal_antisymm`: together with reflexivity it forms a partial order
+  (two events causally precede each other only if identical).
 - `latency_monotone`: nonnegative hop delay makes delivery monotone in hop count.
 - `exo_frame_size`: 64-byte frame field sum.
 
