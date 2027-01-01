@@ -69,3 +69,5 @@ def causal(a, b):
     return dt >= abs(dx)
 
 FRAME_BYTES = 4 + 1 + 1 + 4 + 4 + 8 + 24 + 6 + 12  # 64
+FIELD_OFFSETS = (0, 4, 5, 6, 10, 14, 22, 46, 52)
+FIELD_SIZES = (4, 1, 1, 4, 4, 8, 24, 6, 12)

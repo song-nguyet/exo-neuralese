@@ -113,6 +113,8 @@ class ExoTest(unittest.TestCase):
             else:
                 new_seen = exo_sim.admit_packet(seen, pid)
                 self.assertIsNotNone(new_seen)
+                self.assertEqual(len(new_seen), len(seen) + 1)
+                self.assertEqual(len(set(new_seen)), len(new_seen))
                 for old in seen:
                     self.assertIn(old, new_seen)
 
@@ -125,6 +127,11 @@ class ExoTest(unittest.TestCase):
 
     def test_frame(self):
         self.assertEqual(exo_sim.FRAME_BYTES, 64)
+        self.assertEqual(exo_sim.FIELD_OFFSETS[0], 0)
+        for i, (off, size) in enumerate(zip(exo_sim.FIELD_OFFSETS, exo_sim.FIELD_SIZES)):
+            nxt = (exo_sim.FIELD_OFFSETS[i + 1] if i + 1 < len(exo_sim.FIELD_OFFSETS)
+                   else exo_sim.FRAME_BYTES)
+            self.assertEqual(off + size, nxt)
 
 if __name__ == "__main__":
     unittest.main()
