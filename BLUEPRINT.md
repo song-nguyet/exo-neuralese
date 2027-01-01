@@ -73,6 +73,9 @@ Agent A latent h
 - `parity8_detects_single_flip`: exhaustive 8-bit parity detection;
   `parityW_flip_bit`: flipping any bit below width `w` toggles Bool parity
   (`parityW`) for arbitrary `w`, proved via bit tests and induction.
+- `parityW_fold_flip`, `parityW_odd_flips_detected`,
+  `parityW_even_flips_restore`: radiation burst model — any odd number of
+  in-range bit flips toggles parity, any even number restores it.
 - `majority_agrees_with_any_pair`: exhaustive majority-of-3;
   `majority_agrees_general`: symbolic proof for all `0/1` natural bits.
 - `ratchet`, `ratchet_ge`, `ratchet_idempotent`, `ratchet_rejects_old`,

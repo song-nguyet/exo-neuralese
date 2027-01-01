@@ -62,6 +62,18 @@ class ExoTest(unittest.TestCase):
                     self.assertNotEqual(exo_sim.parity_n(w, x ^ (1 << b)),
                                         exo_sim.parity_n(w, x))
 
+    def test_multi_flip_radiation_parity(self):
+        lists = [[], [0], [0, 1], [3, 3, 3], [1, 2, 3, 4, 5], [0, 0, 7, 7]]
+        for w in range(1, 13):
+            for x in [0, 1, 2, 7, 15, 42, 255, 1023]:
+                for bits in lists:
+                    if any(b >= w for b in bits):
+                        continue
+                    y = exo_sim.fold_flips(x, bits)
+                    p0 = exo_sim.parity_n(w, x)
+                    p1 = exo_sim.parity_n(w, y)
+                    self.assertEqual(p1, p0 ^ exo_sim.odd_b(len(bits)))
+
     def test_majority_of_3(self):
         for a in range(2):
             for b in range(2):

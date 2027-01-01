@@ -21,6 +21,14 @@ def parity4(x):
 def flip_bit(x, b):
     return x ^ (1 << b)
 
+def fold_flips(x, bits):
+    for b in bits:
+        x = flip_bit(x, b)
+    return x
+
+def odd_b(n):
+    return n % 2 == 1
+
 def popcount4(x):
     return bin(x).count("1")
 
