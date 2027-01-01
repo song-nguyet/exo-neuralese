@@ -60,9 +60,13 @@ Agent A latent h
 
 - `enc3`, `recover_01/02/12`: any two of three symbols recover `(a,b)` over `ℚ`.
 - `parity_detects_single_flip`: exhaustive 4-bit parity flip detection.
-- `otp_involution`: `(m xor k) xor k = m` for 4-bit symbols.
+- `otp_involution`: `(m xor k) xor k = m` for 4-bit symbols;
+  `otp_involution_general`: the same identity for all natural numbers.
 - `quorum_intersection_4`: any two quorums of ≥3 of 4 nodes intersect;
-  `quorum_intersection_7`: any two 5-of-7 quorums (f=2) intersect.
+  `quorum_intersection_7`: any two 5-of-7 quorums (f=2) intersect;
+  `quorum_intersection_general`: any two subsets of `{0,...,n-1}` with more
+  than `n/2` members intersect for arbitrary `n`, proved via a Bool counting
+  argument (union/intersection sum identity + pigeonhole).
 - `parity8_detects_single_flip`: exhaustive 8-bit parity detection.
 - `majority_agrees_with_any_pair`: majority-of-3 agrees with any matching pair.
 - `causal_trans`: causal precedence in 1+1 spacetime is transitive.

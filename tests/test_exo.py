@@ -32,7 +32,14 @@ class ExoTest(unittest.TestCase):
         for a in range(128):
             for b in range(128):
                 if exo_sim.popcount_n(7, a) >= 5 and exo_sim.popcount_n(7, b) >= 5:
-                    self.assertTrue(exo_sim.quorum_intersect_n(7, a, b))
+                    self.assertTrue(exo_sim.quorum_intersect_n(7, 5, a, b))
+
+    def test_quorum_general_thresholds(self):
+        for n, t in [(4, 3), (5, 3), (6, 4), (7, 5)]:
+            qs = [f for f in range(1 << n) if exo_sim.popcount_n(n, f) >= t]
+            for a in qs:
+                for b in qs:
+                    self.assertTrue(exo_sim.quorum_intersect_n(n, t, a, b))
 
     def test_parity8_single_flip(self):
         for x in range(256):

@@ -23,9 +23,9 @@ def quorum_intersect(a, b):
 def popcount_n(n, x):
     return sum((x >> i) & 1 for i in range(n))
 
-def quorum_intersect_n(n, a, b):
-    q = n - (n - 1) // 3  # 2f+1 with n = 3f+1: f=0 ->1, f=1 ->3, f=2 ->5
-    return popcount_n(n, a) >= q and popcount_n(n, b) >= q and (a & b) != 0
+def quorum_intersect_n(n, threshold, a, b):
+    return (popcount_n(n, a) >= threshold and
+            popcount_n(n, b) >= threshold and (a & b) != 0)
 
 def parity8(x):
     return popcount_n(8, x) % 2
