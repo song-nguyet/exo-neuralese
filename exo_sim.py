@@ -20,6 +20,19 @@ def popcount4(x):
 def quorum_intersect(a, b):
     return popcount4(a) >= 3 and popcount4(b) >= 3 and (a & b) != 0
 
+def popcount_n(n, x):
+    return sum((x >> i) & 1 for i in range(n))
+
+def quorum_intersect_n(n, a, b):
+    q = n - (n - 1) // 3  # 2f+1 with n = 3f+1: f=0 ->1, f=1 ->3, f=2 ->5
+    return popcount_n(n, a) >= q and popcount_n(n, b) >= q and (a & b) != 0
+
+def parity8(x):
+    return popcount_n(8, x) % 2
+
+def maj3(a, b, c):
+    return 1 if a + b + c >= 2 else 0
+
 def delivery(send, hops, hop_delay):
     return send + hops * hop_delay
 

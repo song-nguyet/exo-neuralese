@@ -28,6 +28,26 @@ class ExoTest(unittest.TestCase):
             for b in qs:
                 self.assertTrue(exo_sim.quorum_intersect(a, b))
 
+    def test_quorum_7(self):
+        for a in range(128):
+            for b in range(128):
+                if exo_sim.popcount_n(7, a) >= 5 and exo_sim.popcount_n(7, b) >= 5:
+                    self.assertTrue(exo_sim.quorum_intersect_n(7, a, b))
+
+    def test_parity8_single_flip(self):
+        for x in range(256):
+            for bit in range(8):
+                self.assertNotEqual(exo_sim.parity8(x ^ (1 << bit)), exo_sim.parity8(x))
+
+    def test_majority_of_3(self):
+        for a in range(2):
+            for b in range(2):
+                for c in range(2):
+                    m = exo_sim.maj3(a, b, c)
+                    if a == b: self.assertEqual(m, a)
+                    if a == c: self.assertEqual(m, a)
+                    if b == c: self.assertEqual(m, b)
+
     def test_latency_and_causality(self):
         self.assertLessEqual(exo_sim.delivery(0, 2, exo_sim.Fraction(1, 2)), exo_sim.delivery(0, 3, exo_sim.Fraction(1, 2)))
         a, b, c = (0, 0), (2, 1), (5, 3)
