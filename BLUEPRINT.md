@@ -89,6 +89,11 @@ Agent A latent h
   `causal_antisymm`: together with reflexivity it forms a partial order
   (two events causally precede each other only if identical).
 - `latency_monotone`: nonnegative hop delay makes delivery monotone in hop count.
+- `enqueue`, `enqueue_length`, `deliverOne`, `deliverOne_empty`,
+  `deliverOne_preserves_head`, `deliverOne_conserves_total`,
+  `deliverOne_delivered_length`: DTN store-and-forward queue — append grows the
+  queue by one; custody transfer moves the head packet to delivered, preserves
+  the head packet, conserves total packet count, and grows delivered by one.
 - `exo_frame_size`: 64-byte frame field sum; `fieldOffset`, `fieldSize`,
   `frame_field_offsets_contiguous`, `frame_field_offsets_end`: all nine fields
   tile bytes `0..63` contiguously with no gaps or overlaps.

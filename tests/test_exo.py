@@ -125,6 +125,18 @@ class ExoTest(unittest.TestCase):
                 if exo_sim.causal(a, b) and exo_sim.causal(b, a):
                     self.assertEqual(a, b)
 
+    def test_store_and_forward_custody(self):
+        q = [1, 2, 3]
+        q2 = exo_sim.enqueue(q, 4)
+        self.assertEqual(len(q2), len(q) + 1)
+        self.assertIsNone(exo_sim.deliver_one([], []))
+        pending, delivered = exo_sim.deliver_one(q2, [9])
+        self.assertEqual(pending, [2, 3, 4])
+        self.assertIn(1, delivered)
+        self.assertEqual(len(pending) + len(delivered),
+                         len(q2) + 1)
+        self.assertEqual(len(delivered), 2)
+
     def test_frame(self):
         self.assertEqual(exo_sim.FRAME_BYTES, 64)
         self.assertEqual(exo_sim.FIELD_OFFSETS[0], 0)

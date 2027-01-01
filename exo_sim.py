@@ -57,6 +57,15 @@ def delivery(send, hops, hop_delay):
 def ratchet(cur, received):
     return received if cur < received else cur
 
+def enqueue(q, packet_id):
+    return list(q) + [packet_id]
+
+def deliver_one(pending, delivered):
+    if not pending:
+        return None
+    p, rest = pending[0], list(pending[1:])
+    return rest, [p] + list(delivered)
+
 def admit_packet(seen, packet_id):
     """Return updated seen list if accepted, or None on replay."""
     if packet_id in seen:
