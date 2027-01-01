@@ -118,6 +118,21 @@ class ExoTest(unittest.TestCase):
                 for old in seen:
                     self.assertIn(old, new_seen)
 
+    def test_combined_ingest_epoch_replay(self):
+        cur, seen = 3, [(2, 7), (3, 1)]
+        nxt, seen2 = exo_sim.ingest_packet(cur, seen, 3, 1)
+        self.assertGreaterEqual(nxt, cur)
+        self.assertEqual(nxt, 3)
+        self.assertEqual(seen2, seen)
+        nxt, seen2 = exo_sim.ingest_packet(cur, seen, 5, 1)
+        self.assertEqual(nxt, 5)
+        self.assertIn((5, 1), seen2)
+        for old in seen:
+            self.assertIn(old, seen2)
+        nxt2, seen3 = exo_sim.ingest_packet(nxt, seen2, 5, 1)
+        self.assertEqual(nxt2, 5)
+        self.assertEqual(seen3, seen2)
+
     def test_causal_antisymmetry(self):
         pts = [(t, x) for t in range(6) for x in range(-3, 4)]
         for a in pts:

@@ -66,6 +66,12 @@ def deliver_one(pending, delivered):
     p, rest = pending[0], list(pending[1:])
     return rest, [p] + list(delivered)
 
+def ingest_packet(cur_epoch, seen, epoch, packet_id):
+    next_epoch = ratchet(cur_epoch, epoch)
+    key = (epoch, packet_id)
+    new_seen = list(seen) if key in seen else [key] + list(seen)
+    return next_epoch, new_seen
+
 def admit_packet(seen, packet_id):
     """Return updated seen list if accepted, or None on replay."""
     if packet_id in seen:

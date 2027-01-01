@@ -94,6 +94,11 @@ Agent A latent h
   `deliverOne_delivered_length`: DTN store-and-forward queue — append grows the
   queue by one; custody transfer moves the head packet to delivered, preserves
   the head packet, conserves total packet count, and grows delivered by one.
+- `ingestPacket`, `ingestPacket_epoch_ge`, `ingestPacket_advances_newer`,
+  `ingestPacket_replay_keeps_seen`, `ingestPacket_new_marks_pair`: combined
+  epoch ratchet and `(epoch, packetId)` replay guard — accepted epochs never
+  decrease, newer epochs advance, replayed pairs leave the seen set unchanged,
+  and new pairs are recorded.
 - `exo_frame_size`: 64-byte frame field sum; `fieldOffset`, `fieldSize`,
   `frame_field_offsets_contiguous`, `frame_field_offsets_end`: all nine fields
   tile bytes `0..63` contiguously with no gaps or overlaps.
