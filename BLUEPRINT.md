@@ -78,6 +78,10 @@ Agent A latent h
 - `ratchet`, `ratchet_ge`, `ratchet_idempotent`, `ratchet_rejects_old`,
   `ratchet_advances`: epoch replay guard is monotone, idempotent, rejects old
   epochs and advances to newer ones.
+- `admitPacket`, `admitPacket_replay_rejected`, `admitPacket_new_marks_seen`,
+  `admitPacket_new_then_reject`, `admitPacket_preserves_seen`: packet-id
+  seen-set replay protection — replay is rejected, a new id is marked seen,
+  immediate replay is rejected, and previously seen ids are preserved.
 - `causal_trans`: causal precedence in 1+1 spacetime is transitive;
   `causal_antisymm`: together with reflexivity it forms a partial order
   (two events causally precede each other only if identical).

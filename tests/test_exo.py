@@ -88,6 +88,22 @@ class ExoTest(unittest.TestCase):
                 if cur < received:
                     self.assertEqual(nxt, received)
 
+    def test_replay_guard(self):
+        seen = []
+        for pid in range(16):
+            if pid % 2 == 0:
+                seen = exo_sim.admit_packet(seen, pid)
+                self.assertIsNotNone(seen)
+                self.assertIn(pid, seen)
+        for pid in range(16):
+            if pid % 2 == 0:
+                self.assertIsNone(exo_sim.admit_packet(seen, pid))
+            else:
+                new_seen = exo_sim.admit_packet(seen, pid)
+                self.assertIsNotNone(new_seen)
+                for old in seen:
+                    self.assertIn(old, new_seen)
+
     def test_causal_antisymmetry(self):
         pts = [(t, x) for t in range(6) for x in range(-3, 4)]
         for a in pts:

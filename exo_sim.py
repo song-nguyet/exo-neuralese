@@ -49,6 +49,12 @@ def delivery(send, hops, hop_delay):
 def ratchet(cur, received):
     return received if cur < received else cur
 
+def admit_packet(seen, packet_id):
+    """Return updated seen list if accepted, or None on replay."""
+    if packet_id in seen:
+        return None
+    return [packet_id] + list(seen)
+
 def causal(a, b):
     """a=(t,x), b=(t,x); true iff |dx| <= dt and dt >= 0."""
     dt, dx = b[0] - a[0], b[1] - a[1]
